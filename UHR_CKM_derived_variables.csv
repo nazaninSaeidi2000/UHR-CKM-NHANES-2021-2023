@@ -1,0 +1,24 @@
+Variable,Definition
+eGFR,"Estimated GFR, 2021 race-free CKD-EPI creatinine equation (mL/min/1.73 m2)"
+UACR,Urine albumin-to-creatinine ratio = 100 x URXUMS / URXUCR (mg/g)
+UHR,Uric acid-to-HDL cholesterol ratio = 100 x LBXSUA / LBDHDD
+Q,UHR quartile in the final sample (Q1-Q4)
+uhr_sd,UHR standardised (per 1 SD)
+trend,Median UHR of the participant's quartile (used for p for trend)
+SBP_mean / DBP_mean,Mean of up to three oscillometric readings (mmHg)
+KDIGO,"KDIGO 2024 eGFR-albuminuria risk category (Low, Moderate, High, Very high)"
+cvd,"1 = self-reported CHF, CHD, angina, MI or stroke (MCQ160B-F)"
+adip / met,Stage 1 feature / stage 2 feature present (main staging)
+prevent,PREVENT base 10-year total CVD risk (ages 30-79 without CVD; inputs truncated to valid ranges)
+prevent_noHDL,PREVENT risk with HDL-C fixed at the reference value (sensitivity analysis)
+StageP,CKM stage 0-4 used in the main analysis (kidney + PREVENT pathways for stage 3)
+StageK,CKM stage with stage 3 = very high kidney risk only (sensitivity analysis)
+StageP_noHDL,CKM stage using PREVENT without HDL-C (sensitivity analysis)
+AdvP,Primary outcome: advanced CKM (StageP 3-4 vs 0-2)
+Education,DMDEDUC2 categories 1-5; 7/9 set to missing
+Smoking,Never / Former / Current from SMQ020 and SMQ040
+LipidRx,"Current cholesterol-lowering medication (BPQ101D), 1 = yes"
+Alcohol,"None in past year / within limits / above limits (1 drink women, 2 men per drinking day)"
+PA,"Leisure-time activity: Inactive / Insufficient / Active (>=150 min/week MVPA, vigorous x2)"
+Complete_case_Model3,"1 = included in the Model 3 complete-case analysis (n = 4,338)"
+"WTPH2YR, SDMVSTRA, SDMVPSU","Phlebotomy weight, strata and PSU: use these for all design-based analyses"
