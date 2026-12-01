@@ -8,19 +8,44 @@ Author: Nazanin Saeidi, MD (ORCID 0009-0008-9958-4910)
 
 ## Data
 
-This study uses publicly available data from the National Health and Nutrition Examination Survey (NHANES), August 2021–August 2023 cycle. The data are included in this repository. 
-[export_datasets.py]
+The analysis uses 15 public NHANES August 2021–August 2023 files (.xpt), available from https://wwwn.cdc.gov/nchs/nhanes/:
+
+DEMO_L, HDL_L, BIOPRO_L, TCHOL_L, GHB_L, BMX_L, BPXO_L, ALB_CR_L, MCQ_L, BPQ_L, DIQ_L, SMQ_L, ALQ_L, PAQ_L, TRIGLY_L
+
+Download them into one folder. The derived datasets are also included in this repository:
+
+- `NHANES_merged_before_exclusions.csv` – merged NHANES data before exclusions
+- `UHR_CKM_final_analytic_dataset.csv` – final analytic sample (n = 4,970)
+- `UHR_CKM_derived_variables.csv` – definitions of derived variables
 
 ## Code
 
-- `[auc.py]` – main analysis in Python
-- `[UHR_CKM_analysis.R]` – independent replication in R that reproduces every estimate in the paper
+- `core.py` – data loading, merging, variable derivation and survey-weighted estimation functions
+- `prevent.py` – AHA PREVENT 10-year total CVD risk equations
+- `final.py` – all main, secondary, subgroup and sensitivity analyses
+- `auc.py` – discrimination analyses (AUCs, jackknife confidence intervals)
+- `export_datasets.py` – exports the merged and analytic datasets as CSV
+- `UHR_CKM_analysis.R` – independent replication in R that reproduces every estimate
 
 ## How to run
 
-1. Download the NHANES files listed above into `data/`.
-2. Run `[auc.py]` (Python 3.13; NumPy, pandas, SciPy).
-3. Run `[UHR_CKM_analysis.R]` (R 4.3.3; packages: survey, haven).
+Python 3.13 (numpy, pandas, scipy). Run in this order:
+
+    NHANES_DIR=/path/to/xpt_files python final.py     # -> final_results.json, cohort_final.pkl
+    python auc.py                                     # -> results_auc.csv
+    NHANES_DIR=/path/to/xpt_files python export_datasets.py
+
+R 4.3.3 (packages: haven, survey):
+
+    Sys.setenv(NHANES_DIR = "/path/to/xpt_files"); source("UHR_CKM_analysis.R")   # -> UHR_CKM_R_results.csv
+
+## Survey design
+
+Weights WTPH2YR, strata SDMVSTRA, PSUs SDMVPSU (15 strata, 30 PSUs, 15 design degrees of freedom).
+
+## Verification
+
+The Python and R implementations were written separately. All 704 model estimates agree at the reported precision; see `R_vs_Python_comparison.csv`.
 
 ## License
 
